@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* If you own the GE SS Unique files, self-host like this: */
+/*
+@font-face {
+  font-family: 'GE SS Unique';
+  src: url('/fonts/GESSUnique-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GE SS Unique';
+  src: url('/fonts/GESSUnique-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+/* Fallback Arabic Google font (Tajawal) if GE SS is not available */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+:root{
+  --brand-dark:#081b49;
+  --brand-blue:#2f6ec1;
+  --brand-accent:#e07050;
+  --brand-violet:#6845af;
+  --brand-mist:#e6e9f5;
+}
+
+/* Base */
+html, body, #root {
+  height: 100%;
+}
+body {
+  background: linear-gradient(135deg, var(--brand-mist), #ffffff);
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji', 'Segoe UI Symbol';
+  color: var(--brand-dark);
+}
+
+/* Arabic helper */
+.font-ar { font-family: 'GE SS Unique','Tajawal', system-ui, sans-serif; }
+.dir-rtl { direction: rtl; text-align: right; }
+.dir-ltr { direction: ltr; }
+
+/* Brand buttons */
+.btn-primary {
+  @apply bg-brand-dark text-white rounded-2xl px-5 py-2 font-semibold hover:bg-brand-blue transition-colors;
+}
+.btn-muted {
+  @apply bg-gray-300 text-gray-800 rounded-2xl px-5 py-2 font-semibold;
+}
+/* Cards */
+.card {
+  @apply bg-white rounded-2xl shadow-card border border-gray-100;
+}
